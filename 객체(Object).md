@@ -441,3 +441,61 @@ object 위치에 오브젝트가 아닌 인스턴스 지정
 ex) null null을 toString으로 찍으면 Object 반환 
 
  
+
+Object.toString() 하면 에러가 나야함 . toString은 prototype에 있으므로
+
+toString() 앞에 작성한 Object가 인스턴스가 아니므로
+
+Object.toString()이 호출되며 Object 생성자 함수 코드가 출력된다. (constructor가 오브젝트 전체를 참조하고 있으므로)
+
+console.log(Object.toString());
+
+var obj = new Object();    // function Object() { [native code] }
+console.log(obj.toString());   // [object Object]
+
+
+Number 인스턴스를 생성하여 toString() 호출 
+
+Object 인스턴스가 아닌 Number 인스턴스의 toString()이 호출되며 Number 인스턴스의 프리미티브 값을 문자열로 변환하여 반환
+
+toString()에 파라미터가 없으므로 
+
+obj.toString()으로 호출하면 newObj를 지정할 수 없다.
+
+var newObj = new Number(12);
+
+console.log(newObj.toString());   // 12 
+
+
+
+// Array도 Number와 마찬가지
+newObj = new Array(12,34);
+
+console.log(newObj.toString());   // 12, 34 
+
+//상속과 추상화의 개념
+
+//오버라이드 개념 중요 
+
+
+
+
+
+Array오브젝트의 toString() 메소드가 호출된다.
+
+var value = [1,2,3];
+
+console.log([1,2,3].toString();
+
+console.log(typeof value.toString());
+
+
+
+
+// 테스트 
+
+var value = [1,2,3]; 
+
+console.log([1,2,3].toString()); 
+
+console.log(typeof value.toString()); debugger;
