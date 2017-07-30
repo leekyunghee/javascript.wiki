@@ -494,8 +494,176 @@ console.log(typeof value.toString());
 
 // 테스트 
 
+window.onload = function() {
+
 var value = [1,2,3]; 
 
 console.log([1,2,3].toString()); 
 
 console.log(typeof value.toString()); debugger;
+
+}
+
+
+
+* valueOf
+
+오브젝트의 프리미티브 값 반환
+
+boolean, date, number, string 오브젝트
+
+new 할 때 인스턴스를 반환하면 파라미터에 넣어준 값을 반환 해줌 
+
+4개 오브젝트는 자신의 valueOf가 호출되고 다른 오브젝트는 Object.prototype.valueOf가 호출된다. 
+
+프리미티브 값이 없으므로 인스턴스 타입을 문자열로 반환 
+
+4개가 아닌 경우 인스턴스 타입을 문자열로 반환 
+
+
+
+primitive 값을 제공하는 boolean, date, number, string 오브젝트의 프리미티브 값을 valueOf()로 출력하세요.
+
+Number.prototype.valueOf()가 호출되며 프리미티브 값을 반환한다.
+
+console.log(new Number(123).valueOf());
+
+call 
+
+Object의 valueOf로 배열 값을 구하면 배열 오브젝트가 반환 된다. 
+
+- Object.prototype.valueOf.call([1,2,3])
+
+
+
+* hasOwnProperty()
+
+인스턴스 소유의 프로퍼티 존재 여부 반환
+
+인스턴스에 파라미터 이름이 존재하면 true반환
+
+존재하지 않으면 false 반환
+
+프로퍼티 값을 체크하지 않고 존재 여부만 체크 
+
+프로퍼티가 __proto__에 존재하더라도 자신이 만든 것이 아니라 상속받은 프로퍼티이므로 false 반환
+
+
+
+
+작성 방법
+
+object 위치에 오브젝트가 아닌 인스턴스 지정 
+
+파라미터를 내부에서 문자열로 변환하므로 숫자 지정 가능 
+
+
+// 인스턴스에 프로퍼티 이름(value)과 값(123을) 설정한다. 
+
+var obj = new Object();
+
+obj.value = 123;   
+
+// 인스턴스에 직접 프로퍼티를 설정했으므로 
+
+// 자신 소유가 되어 true가 반환된다. 
+
+console.log(obj.hasOwnProperty('value');
+
+// 값은 체크하지 않고 프로퍼티의 존재 여부만 체크한다.
+
+obj.undef = undefined;
+
+console.log(obj.hasOwnProperty('undef');
+
+
+// obj는 Object.prototype에 연결된 메소드로 생성한 인스턴스 
+
+// 따라서 hasOwnProperty 는 자신이 소유한 것이 아니라 
+
+// Object.prototype 소유이므로 false 반환 // 상속받은 개념   own 개념이 아님. 내것이 아님 
+
+console.log(obj.hasOwnProperty('hasOwnProperty'));
+
+
+
+
+* prototype chain 
+
+
+prototype 오브젝트에 오브젝트를 연결하고 연결된 오브젝트의 prototype에 다시 오브젝트를 연결 
+
+따라서 세 개의 오브젝트가 연결된 형태가 되며 이 형태를 prototype chain 이라고 함 
+
+* 연결 
+
+아래는 함수를 prototype에 연결한 형태 
+
+function Sports(){}
+
+Sports.prototype {soccer: function() {}}
+
+
+* 상속
+
+아래는 오브젝트를 인스턴스로 생성하여 상속 받은 형태
+
+function soccer() {} 
+
+Sports.prototype = new soccer();
+
+var obj = new Sports();
+
+
+연결과 상속의 차이 
+
+연결 : 오브젝트 연결
+
+상속 : 인스턴스 연결 
+
+
+
+* propertyIsEnumerable
+
+
+ES5에서 추가된 내용 enumerable: false 
+
+var music = Object.defineProperty({},'title', {
+   enumerable: false 
+});
+
+console.log(music.propertyIsEnumerable('title'));
+
+for in 문으로 사용할 수 있는 읽을 수 있는 Object 를 말함. 열거라고 함 
+
+
+어떤 프로퍼티에 삭제, 연결 할 수 없음 프로퍼티 단위로 제약을 줄 수 있음 
+
+propertyIsEnumerable()
+
+
+
+*********************** 코딩 실습 *************************
+
+오브젝트 타입을 문자열로 반환하는 공통 함수를 만드세요 
+
+- 오브젝트 대상 : Object, Number, Array, String
+
+String Object
+
+toString 
+
+* 힌트 
+
+1. 각 오브젝트의 인스턴스 생성.  //var obj = new String("test"); 
+
+new Object(), new Number()형태
+
+2. Object 오브젝트의 toString()으로 인스턴스를 문자열로 반환  //obj.toString();
+
+[object Number] 형태가 된다. 
+
+3. 문자열로 변환한 변수 이름을 convert라고 할 때 
+
+convert.replace("[object", "").replace("]", ""); 메소드를 실행하면 "Number"만 남게되며 이 값을 출력 
+
