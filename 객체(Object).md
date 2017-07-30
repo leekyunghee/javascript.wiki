@@ -412,3 +412,32 @@ Object를 지정하지 않고 obj.toString() 형태로 호출
 ***** 모듈, 컴포넌트 단위로 가는 angular, react 등
 
  
+ES6에서 상속에 관해 쉽게 만들어져 있음.
+
+다이어그램으로 그려나가면서 적어야 함.
+
+
+toString() 
+
+함수의 파라미터에 변환할 값을 지정하지 않고 
+
+object 위치에 오브젝트가 아닌 인스턴스 지정
+
+파라미터 사용 불가
+
+
+* toString() 매커니즘 
+
+대부분의 빌트인 오브젝트에 toString()이 존재하며 
+
+모든 인스턴스에 Object.prototype.toString()이 인스턴스로 상속 됨
+
+빌트인 오브젝트가 toString()을 갖고 있으며 
+
+빌트인 오브젝트의 toString이 호출되고 
+
+갖고 있지 않으면 상속 받은 Object 인스턴스의 toString()이 호출 됨
+
+ex) null null을 toString으로 찍으면 Object 반환 
+
+ 
