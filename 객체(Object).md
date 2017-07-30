@@ -407,3 +407,8 @@ Object.prototype.toStirng() 메소드를
 Object를 지정하지 않고 obj.toString() 형태로 호출 
 
 
+***** nodeJS는 상속을 할 때나 등등 주의해서 사용해야 함
+
+***** 모듈, 컴포넌트 단위로 가는 angular, react 등
+
+ 
