@@ -90,6 +90,12 @@ ES6부터는 key : value와 name : value의 범위가 달라짐
 
 ex) key: value 와 name: value의 차이 
 
+//Symbols
+
+https://www.slideshare.net/WooyoungCho/ecmascript-6-64456124
+
+https://www.slideshare.net/WooyoungCho/ecmascript-6-64456124
+
 ex) 함수 메소드의 차이
 
 앞뒤 관계를 맞게 쓰고 있는 것인지 
@@ -114,4 +120,31 @@ new Value()
 
 ---- Value = {add: function(param){ 코드 }} 
 
-value 가 namespace 역할 
+Value 가 namespace 역할 
+
+
+함수 인식
+
+* 요구사항 
+
+  - 함수를 사용하여 지정한 값(데이터)을 연결하고 결과를 출력하세요.
+
+* 함수가 포함된 오브젝트 선택
+
+  - 오브젝트.함수 형태로 호출해야 하기 때문. Object.속한 메소드를 호출해야 한다. 
+
+* 데이터 타입에 따라 오브젝트가 결정된다. 
+
+
+오브젝트.함수(파라미터) 호출 
+ 
+오브젝트를 생성해야 함수를 호출 할 수 있음.
+
+함수가 호출되어 실행되면 파라미터로 넘겨준 데이터를 연결하고 반환한다. 
+
+// ECMA6
+
+http://maczniak.github.io/bootstrap/scaffolding.html
+
+http://maczniak.github.io/bootstrap/scaffolding.html
+
