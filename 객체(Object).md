@@ -679,3 +679,240 @@ new Object(), new Number()형태
 
 convert.replace("[object", "").replace("]", ""); 메소드를 실행하면 "Number"만 남게되며 이 값을 출력 
 
+
+Global 오브젝트
+
+개요 
+
+* 글로벌 오브젝트(Global Object) 
+
+전역 객체 라는 단어보다 Global 오브젝트로 사용 
+
+built-in 오브젝트 
+
+자바스크립트가 생성, 개발자 생성 불가
+
+number, array등은 new 연산자로 인스턴스를 만들 수 있지만 
+
+* 전체를 통해 하나만 존재 
+
+전체 기준 모든 <script>
+
+**** 오브젝트를 지정하지 않고 함수, 프로퍼티 사용 ***** 중요
+
+인스턴스를 생성할 수 없음 . new 연산자 사용 불가 
+
+따라서 메소드가 아닌 함수
+
+prototype 존재 여부는 엔진 게발자에게 일임   ====>  프로토타입이 있을 필요가 없음 prototype에 연결된 인스턴스를 만들기 때문에 
+
+* 함수, 프로퍼티 
+
+- 글로벌 오브젝트의 함수를 글로벌 함수
+
+- 프로퍼티를 글로벌 프로퍼티로 부름
+
+
+프로토타입이 있을 필요가 없음 prototype에 연결된 인스턴스를 만들기 때문에 
+
+오브젝트를 지정하지 않아도 함수나 메소드를 사용
+
+프로퍼티 리스트 
+
+값 프로퍼티 
+
+NaN
+
+Infinity
+
+undefined 
+
+함수 프로퍼티 
+
+isNan
+
+isFinite
+
+parseInt
+
+parseFloat
+
+eval 문자열 값을 자바스크립트 코드로 간주하여 실행 
+
+encodeURI
+
+encodeURIComponent
+
+decodeURI
+
+decodeURIComponent
+
+
+생성자 프로퍼티 
+
+Array, Boolean, Date, Error, EvalError, Function, Number, Object, RangeError, ReferenceError, String, SyntaxError, 
+
+TypeError, URIError 
+
+이외 프로퍼티 
+
+Math
+
+JSON
+프로토타입이 없기 떄문에 인스턴스를 만들 수 없음 
+
+
+
+* 글로벌 프로퍼티
+
+종류 
+
+NaN
+
+Infinity
+
+undefined 
+
+외부에서 프로퍼티 값 변경 불가 
+
+delete 연산자로 삭제 불가 
+
+for in 문으로 열거 불가
+
+오브젝트를 지정하지 않고 프로퍼티 접근
+
+window 오브젝트가 글로벌 오브젝트는 아니지만 글로벌 오브젝트를 참조하도록 브라우저가 제공하므로 
+
+window.NaN으로 사용 가능
+
+
+프로퍼티이므로 오브젝트에 속해야 한다.
+
+프로퍼티도 오브젝트 이므로 
+
+undefined 앞에 오브젝트를 작성하지 않은 것은 
+
+글로벌 오브젝트의 프로퍼티 이기 때문이며 
+
+글로벌 오브젝트의 함수와 프로퍼티는 오브젝트를 지정하지 않는다. 
+
+var value;
+
+console.log(undefined);   // 글로벌 오브젝트 이므로 undefined 반환
+
+
+// window를 지정해도 글로벌 오브젝트로 인식한다. 
+console.log(window.NaN);
+
+
+
+* isNaN()
+
+파라미터 String
+
+반환 Boolean 
+
+// 숫자이므로 false
+console.log(isNaN(11));  // false 
+
+console.log(isNaN('34')); // 문자열 타입이지만 숫자로 변환할 수 있으므로 false
+
+console.log(isNaN('AB')); // 문자열 이므로 true 
+
+
+
+* parseInt() 
+
+파라미터 값을 진수를 적용한 정숫값으로 변환하여 반환
+
+파라미터 값이 123.45이면 123을 반환
+
+값이 123ABC이면 123을 반환 
+
+object는 글로벌 오브젝트 이므로 지정하지 않음
+
+첫번째 파라미터에 변환할 값 지정 
+
+두번째 파라미터에 적용할 진수. 디폴트: 10진수
+
+값이 13이고 16진수일 때 19로 변환하여 반환
+
+파라미터 Number : 값, 문자열로 작성가능
+ 
+파라미터 Number : 진수, 디폴트: 10진수
+
+반환 : boolean 
+
+parseFloat 
+
+eval() 절대로 쓰지말 것 
+
+파라미터의 문자열 값을 자바스크립트 코드로 간주하여 실행 
+
+실행 결과에서 값을 반환하지 않으면 undefined 반환
+
+파라미터가 문자열이 아니면 작성한 것을 그대로 반환 
+
+object는 글로벌 오브젝트 이므로 지정하지 않음 
+
+파라미터에 자바스크립트 코드를 문자열로 작성
+
+eval("console.log(parseInt('-12345'))");
+
+eval("use strict; console.log(parseInt('-12345'))"); // 에러발생 
+
+
+
+* encodeURI()
+
+
+* decodeURI()
+
+
+프로퍼티 리스트 
+
+String
+
+String.prototype 
+
+valueOf() 프리미티브 값 반환 
+
+match() 문자열로 패턴을 매치시킨다. 
+
+new String() 
+
+var result = new String(123); 형태 보다는 아래 형태를 더 사용한다. 
+
+
+var result = "123" 
+
+"123".split();
+
+
+
+* String()
+
+
+* length 프로퍼티 
+
+var value = "ABC";
+
+console.log(value.length);
+
+value = 12345;
+
+console.log(value.length)   // undefined
+
+
+value 변수가 Number타입이므로 Number 빌트인 오브젝트의 length 프로퍼티를 사용하여 value 변수 값의 length를 구한다. 
+
+그런데 Number 오브젝트에는 length 프로퍼티가 없다. 
+
+그래서  undefined가 반환 된다.
+
+
+
+// String 오브젝트에는 length 프로퍼티가 있으며 
+// 문자열의 문자수를 반환 하므로 5가 출력된다. 
+
+console.log(value.toString().length);
