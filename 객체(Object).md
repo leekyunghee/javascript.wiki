@@ -148,3 +148,262 @@ http://maczniak.github.io/bootstrap/scaffolding.html
 
 http://maczniak.github.io/bootstrap/scaffolding.html
 
+
+
+
+
+************* 메커니즘 **************
+
+빌트인 타입, 빌트인 오브젝트 
+
+렌더링하면서 빌트인 타입과 오브젝트 생성
+
+따라서 필요한 처리를 하지 않아도 오브젝트를 사용할 수 있음
+
+즉 new 연산자로 인스턴스를 생성하지 않아도 되므로 (엔진이 만들어주므로) 데이터 타입에 따른 오브젝트 인식과 함수 호출 가능 
+
+오브젝트를 알아서 만들어 주므로 우리는 사용하기만 하면됨
+
+
+function book.prototype.constructor       // Value = function() { };         a = new book(); a.add, a.divide로 가져다 쓸수 있으
+
+므로 인스턴스를 만든다. book.prototype을 일일히 쓸 수 없으므로 
+
+
+new book();
+
+new 연산자가 constructor를 호출 하는 것 임. 
+
+book 자체가 오브젝트 이므로 
+
+* new 연산자 
+
+new가 인스턴스를 만드는것이 아니라 컨트롤러 역할 . new 인스턴스를 만들기 위해 쓴다.
+
+인스턴스 생성, 반환
+- constructor 위치에 지정한 생성자를 호출하여 
+새로운 오브젝트를 생성하여 반환
+
+생성자 형태
+var Sports = function() {};
+Sports.prototype.getItem = function() {
+
+return "basketball";
+
+}
+
+//생성한 오브젝트에 getItem 메소드 존재를 확인한다.
+
+var sportsObj = new Sports();
+
+
+var obj = new String("baseball");
+
+==============================================================================
+
+window.onload = function() {
+var obj = new String("baseball”);     // obj = String 
+debugger;
+
+var Sports = function() {}  // Sports = function() 
+Sports.prototype.getItem = function() { return "basketball"; }
+
+var sportsObj = new Sports();
+var dummy;
+}
+
+Scope
+obj : String
+__proto__     : prototype에 연결되어 있는것을 전부 가짐. 참조. sharing (공유) 하기 위해 
+글자 하나씩 쪼개서 저장한다. 
+
+window.onload를 쓰지 않으면 global에 잡힌다.
+Scope > Local에 들어가게 한다. 
+
+프로토타입과 new연산자로 만든 인스턴스를 연결 해준다. 
+
+
+
+* instanceof 연산자   MDN Instanceof 연산자 찾아보기 
+
+
+인스턴스  =  오브젝트 
+
+var obj = new String("baseball")
+
+new 연산자로 생성한 인스턴스 인지 물어본다. 
+
+
+* Object 분류 
+
+Object 형태 분류
+
+- 오브젝트 {}
+
+- 빌트인 오브젝트 : 렌더링 할 때 
+
+- 네이티브 오브젝트 : 실행할 때 만들어지는 오브젝트 : 자바스크립트 프로그램을 실행할 때 생성하는 오브젝트 
+
+- 호스트 오브젝트 : 자바스크립트 실행 환경을 지원하기 위한 오브젝트 DOM 오브젝트 ex) getElementsById DOM 메서드 
+
+
+
+******************** 프로퍼티 리스트 *********************
+
+Object 
+
+new Object() 인스턴스 생성 
+
+Object() new Object()와 같음 
+
+
+
+Object.prototype 
+
+constructor 생성자 
+
+toString() 문자열 표시 반환
+
+toLocaleString() 지역화 문자열로 반환 
+
+valueOf 프리미티브 값 반환 
+
+hasOwnProperty() 프로퍼티 소유 여부 반환
+
+isPropertyOf() prototype에 오브젝트 존재 여부 반환
+
+propertyIsEnumerable()
+
+=======================================================
+
+인스턴스를 찍으면 인스턴스의 메소드를 찍는것이 아님 primitive 개념 
+
+var obj = new String("123")
+
+console.log(obj) // 123
+
+========================================================
+
+상속을 받을 때는 prototype의 것을 가져옴
+
+모든 오브젝트에 다 들어가 있음. 프로토타입에 있는 것을 상속 
+
+
+* new Object()
+
+인스턴스 생성 반환 
+
+파라미터에지정한 데이터 타입에 따라 오브젝트 타입 결정  : 오브젝트를 만드는데 넘버 오브젝트를 만듦 ex) Number 
+
+파라미터 값이 언디파인드, 널이면 빈 Object 인스턴스 반환 
+
+// 파라미터를 지정하지 않으면 Object 오브젝트를 생성하여 반환 
+
+var obj = new Object();  console.log(obj) // [object Object]
+
+
+primitive 값을 지원하기 때문에 
+
+primitive 값을 지원하는 빌트인 오브젝트는 인스턴스를 출력하면 인스턴스를 출력하지 않고 인스턴스를 생성할 때 파라미터에 지정한 값을 출력한다. 
+
+obj = new Object(12345);
+
+console.log(obj) // 12345
+
+
+
+* 오브젝트 {}
+
+var obj = {}
+
+var obj = new Object() 와 같음 
+
+{} 표기를 Object Literal이라고 부름 
+
+Hash, 연산 배열이라고 부르지만 
+
+자바스크립트 정식 명칭은 오브젝트임 
+
+
+* Object 구성
+
+Object 
+
+Object 객체(Object) 
+
+Object.prototype
+
+- prototype 오브젝트 
+
+함수
+
+Object.prototype.constructor
+
+Object 생성자 
+
+메소드
+
+
+* 함수와 메소드 ***** 중요한 개념 ***** 
+
+함수: 오브젝트에 연결 
+
+예: Object.create() (함수)
+
+메소드 : 오브젝트.prototype에 연결 
+
+Object.prototype.toString()
+
+
+호출 방법
+
+함수: Object.create()
+
+메소드: Object.prototype.toString() // 6개만 들어옴
+
+또는 인스턴스를 생성하여 인스턴스.toString()
+
+******** 오브젝트로 다이렉트로 쓸 것인지, 프로토타입으로 연결해서 쓸 것인지, 인스턴스로 갈것인지 함수 레벨로 갈 것인지 정해야 함 *********
+
+
+var obj = Object;
+
+console.log(Object.create)
+
+prototype에 연결된 메소드를 출력한다. 
+
+console.log(Object.prototype.toString)
+
+Object 인스턴스를 생성하고 인스턴스의 valueOf메소드를 출력한다.
+
+var newObj = new Object();
+
+console.log(newObj.valueOf);
+
+newObj 구조를 살펴본다. // prototype에 연결된 메소드만 표시되는 것을 확인한다. 
+
+
+* 함수 형태를 많이 쓴다.
+
+* 메소드는 함수와 다르다.
+
+각각의 인스턴스를 만들어서 각각의 객체가 관리하는 목적을 가짐 
+
+프로퍼티에 연결되는 메소드는 인스턴스 단위로 쓰기 위함 
+
+
+Object.prototype 
+
+var obj = new Number(123);
+
+* 모든 인스턴스에 Object 인스턴스 상속 
+ 
+Object.prototype에 연결된 메소드로 인스턴스를 생성하여 obj에 상속
+
+* Object의 메소드 호출 방법
+
+Object.prototype.toStirng() 메소드를 
+
+Object를 지정하지 않고 obj.toString() 형태로 호출 
+
+
