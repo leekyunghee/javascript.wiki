@@ -8,11 +8,9 @@ new 연산자로 인스턴스 생성 불가   // 함수임. 메소드 아님 JSO
 
 자바스크립트 값 타입 지원 
 
-다른 언어에서도 사용하므로 완전하에 같지는 않음.  문자열 이므로 가볍다.
+다른 언어에서도 사용하므로 완전하에 같지는 않음.  문자열 이므로 가볍다.   // client 와 server간 json을 사용함
 
-client 와 server간 json을 사용함
-
-
+반드시 값 타입의 일치 여부 확인 필요 
 
 * JSON 주요 기능 
 
@@ -22,4 +20,91 @@ client 와 server간 json을 사용함
 
 - XML에서 JSON으로 대체
 
+MIME 
+application/json
 
+
+******** parse()
+
+JSON 형태의 문자열을 자바스크립트 값 타입으로 변환 
+
+인스턴스 생성 불가
+
+* 변환 작성 방법
+
+- object 위치에 JSON오브젝트 작성
+
+- 첫번째 파라미터에 변환할 때 데이터 지정
+
+- 두번째 파라미터에 변환을 완료한 후 호출할 함수 작성
+
+[
+
+{book : "yes24"},
+
+{book: "kyobo"}
+
+]
+
+parse error 발생.
+
+
+
+
+""
+
+[
+
+{"book" : ""},
+
+{"book": ""} 을 써야함 
+
+]
+
+"" 
+
+서버에서 큰 따옴표 안에 넣게 되어 있음.
+
+
+parse 함수에서 ""를 제거 함. 
+
+
+- 숫자값 제약
+
+16진수 사용 불가. 10진수 사용
+
+0123과 같이 첫 자리에 0 사용 불가
+
+지수 사용 불가
+
+- 큰 따옴표 사용 
+
+
+// 문자열 타입 "123"을 Number 타입으로 변환
+
+var result = JSON.parse("123");
+
+console.log(result); // 123
+
+console.log(typeof result) // number
+
+
+
+// 문자열 null를 Null 타입으로 변환
+
+"NULL"과 같이 대문자 사용 불가. 소문자 사용
+
+console.log(JSON.parse("null");
+
+
+변수 이름을 쓸 수 없다. // 변수 자체를 문자열로 보기 때문에 
+
+// 자바스크립트는 프로퍼티 이름인 sports에 따옴표를 사용하지 않으나 
+
+// 다른곳에서 보내 줄 때에는 따옴표를 사용해야 한다. 
+
+var result = JSON.parse('{"sports": "soccer"}');
+
+for (var name in result) {
+    console.log('name: '+ name +', value:'+ result[name]);
+}
