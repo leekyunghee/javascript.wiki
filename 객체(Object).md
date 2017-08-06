@@ -916,3 +916,151 @@ value 변수가 Number타입이므로 Number 빌트인 오브젝트의 length �
 // 문자열의 문자수를 반환 하므로 5가 출력된다. 
 
 console.log(value.toString().length);
+
+
+
+
+2017 0806 
+
+
+********* Number 오브젝트 *********** 
+
+클래스를 만들면 생성자가 있고 
+공통 사용 함수들 
+프로토타입에 연결되는 메소드들 
+
+**** 프로퍼티 리스트 ****
+
+Number
+
+new Number() 인스턴스 생성
+
+- 새로운 Number 오브젝트를 생성하여 반환 
+
+- 파라미터 값이 프리미티브 값이 됨. 값을 지정하지 않으면 0이됨 
+
+* 오브젝트와 인스턴스를 구분 
+
+- 인스턴스에는 넘버 함수가 없다. new 연산자로 만든것은 인스턴스. 아닌 것은 오브젝트 
+
+* 함수와 메소드 구분
+
+메소드는 프로토타입에 연결되어 있음 
+
+Number() 숫자 값으로 변환하여 반환
+
+Number.prototype
+
+constructor
+
+toString()
+
+valueOf()
+
+toFixed()
+
+
+############# Number
+
+// 인스턴스를 생성하고 파라미터 값을 프리미티브 값으로 설정 
+
+var obj = new Number(123);
+
+// 인스턴스를 출력하면 프리미티브 값 반환    // 엔진 내부에 값을 저장하는 영역이 있음 = 프리미티브 변수 = 프로퍼티 
+
+프리미티브를 가진 것이라면 인스턴스를 출력하는것이 아니고 값을 출력함. 
+
+console.log(obj);
+
+// 파라미터 값을 지정하지 않으면 0 설정 
+
+console.log(new Number());
+
+// 숫자 값으로 변환하여 설정
+
+console.log(new Number(true));     // 1로 바뀜   // 타입에 맞지 않는 값을 넣으면 error 자바스크립트는 에러를 피하려는 경향이 있으므로 
+
+// NaN
+
+console.log(new Number('ABC'));
+
+
+################## Number()
+
+숫자값으로 변환하여 반환
+
+문자열 타입이라도 값이 숫자이면 반환
+
+인스턴스를 만들지 않고 값만 반환함. 
+
+파라미터 값을지정하지 않으면 0 반환
+
+//Number 오브젝트가 아닌 값
+
+var one = Number(123);         // 메소드가 없음 인스턴스가 아니므로 
+
+console.log(typeof one);
+
+// 값이 아닌 object 
+var two = new Number(123);
+
+console.log(typeof two);
+
+// 소수값 반환
+
+console.log(Number('123.456'));
+
+// 문자열 타입이지만 값이 숫자이므로 변환하여 반환
+
+console.log(Number('456'));
+
+// 문자열 타입이면 NaN
+
+console.log(Number('ABC'));
+
+// 16진수는 10진수로 변환하여 반환
+console.log(Number(0x14));
+
+// true: 1 false:0으로 반환 
+
+// null은 0으로 변환 
+
+// undefined는 NaN으로 변환
+
+
+******* null과 undefined 차이 *******
+
+// null도 undefined도 둘다 값이 없는데 왜 다른가  // null 프로세스를 한것 undefined는 하지 않은 것이라는 측면으로 접근 하므로 다르므로 null은 0
+
+var hot; =====> undefiend  // 변수를 선언만 한 것
+
+var hot = null ======> // 값을 준 것 
+
+
+// 인스턴스를 지정하면 프리미티브 값 반환 // console.log(Number(new Number123)));  // 이렇게 코드를 짤 이유는 없음. 
+
+
+
+
+null, undefined, false와 같이 취급 됨. 모두 0임
+
+
+
+******* parseInt(), parseFloat()와 Number의 차이 ******* 
+
+String 타입의 숫자를 Number 타입으로 변환
+
+parseInt() 
+
+- 글로벌 오브젝트에 존재 // 글로벌 오브젝트에는 공통분모 역할, 추상화 레벨에 해당하는 것들만 있어야 함 es6에서는 Number.parseInt 로 변경됨 
+
+Number 처리는 모든 오브젝트의 공통 처리가 아님
+
+- 정수 값 반환, 소수 이하 짤림(장점이자 단점), Number()는 유지 
+
+- "123ABC"를 123으로 변환, Number()는 NaN
+
+parseInt():  문자열을 제외 시키려는 의도를 가지고 있음.
+
+진수 지정 가능, Number()는 진수 불가 
+
