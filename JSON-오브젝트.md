@@ -106,5 +106,13 @@ console.log(JSON.parse("null");
 var result = JSON.parse('{"sports": "soccer"}');
 
 for (var name in result) {
+
     console.log('name: '+ name +', value:'+ result[name]);
+
 }
+
+var result = JSON.parse(
+function(key, value) {
+
+};
+) // 함수를 사용 함 // 잘 사용하지는 않음 
