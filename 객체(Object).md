@@ -1251,3 +1251,115 @@ console.log(value);  [1, 2, 3, undefined, undefined]
 배열에 엘리먼트 추가
 
 삽입할 위치의 인덱스를 지정하여 추가
+
+
+
+********** delete 연산자 
+
+오브젝트에서 프로퍼티 삭제
+
+삭제를 성공하면 true 반환, 실패하면 false 반환 
+
+작성 방법 
+
+object 위치에 삭제할 프로퍼티가 있는 오브젝트 지정
+
+{key:value} 형태에서 프로퍼티 이름을 지정. delete sports.soccer;
+
+배열의 엘리먼트를 삭제할 때는 인덱스를 지정. delete list[2];
+
+// var 키워드로 변수를 선언하면 삭제 할 수 없다.
+
+var value = 123;
+
+console.log(delete value);
+
+//var 키워드를 사용하지 않으면 글로벌 변수가 되며 
+
+//delete 연산자로 삭제할 수 있다.
+
+globalVal = 123;   // 논리적으로 보면 프로퍼티 이므로 삭제 가능 . 글로벌 오브젝트에 있는 프로퍼티 임. 변수가 아닌 프로퍼티 
+
+console.log(delete globalVal);
+
+
+**** delete 연산자 
+
+삭제한 인덱스에 undefined가 설정된다. 
+
+이는 배열 삭제에 있어 프로그램 언어의 일반적인 메커니즘 
+
+삭제를 하면 배열의 엘리먼트 위치를 당겨야 하지만 당기지 않고 undefined를 설정한다. 
+
+배열에 대한 기본적인 메커니즘때문에 이와같은 특징을 갖는다. 
+
+
+///// 함수 프로퍼티 삭제 
+
+funtion Sports(){}
+
+메소드로 연결함 Sports.prototype.baseball = "야구"; 
+
+var obj = new Sports();
+
+
+
+// prototype 오브젝트로 생성한 인스턴스의 프로퍼티 삭제 불가
+
+// true가 반환되므로 삭제된 것으로 인식 할 수 있다.
+
+console.log(delete obj.baseball);
+
+// 프로퍼티가 삭제되지 않고 프로퍼티 값이 출력된다. 
+
+
+
+/////////delete 연산자
+
+// 인스턴스는 삭제 불가 프로토타입에 연결된 프로퍼티 삭제 가능. 원본 이므로 
+
+// prototype에 연결된 프로퍼티를 삭제하면 인스턴스의 프로퍼티도 삭제된다. 
+
+////// 코딩 ////////
+
+function abc() {  };
+
+function Book() {}  // 단독으로 쓸 경우 소문자 // 단일 객체 
+
+Book.prototype.yes24 = function() { };      // 대문자 // 원본
+
+var js = new Book();  // js 크롬 브라우저 확인 // yes24 가 __proto__에 위치 
+
+delete js.yes24 // 삭제 안됨 // js 인스턴스의 yes 24는 Book.prototype.yes24를 가져와서 만든 것 == 공유(sharing)  
+
+// yes24 = function() {}; 
+
+js.yes24();    // function 오브젝트만 만들어 놓는다. 호출 시점에 function 컴파일 한다. 
+
+
+
+
+
+****** new Array()
+
+새로운 Array 오브젝트를 생성하여 반환
+
+파라미터를 작성한 수에 따라 배열 생성 기준이 다름
+
+new Array()와 같이 파라미터를 지정하지 않으면 빈 배열 생성 
+
+
+******** toString() 
+
+배열의 엘리먼트를 문자열로 연결하여 반환
+
+오버라이딩 : child에서 상속받은 메소드를 앞에서 가로챔 
+
+
+
+****** concat()
+
+배열에 파라미터 값을 첨부하여 반환
+
+새로운 배열을 생성하여 반환하므로 배열 위치는 변하지 않음. 
+
