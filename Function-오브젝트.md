@@ -470,3 +470,29 @@ Object.defineProperty(obj, 'book', {
 result = obj.book;
 
 console.log(result);
+
+
+* getOwnPropertyDescriptor()
+
+프로퍼티 디스크립터에 속한 속성 반환
+
+
+* defineProperties()
+
+다수의 프로퍼티를 추가하거나 
+
+
+* getOwnPropertyNames()
+
+오브젝트의 프로퍼티 이름을 배열로 변환
+
+상속 받은것을 제외하고 자신이 만든 것만 대상
+
+열거 가능 여부를 체크하지 않음 
+
+* keys()
+
+열거 가능한 프로퍼티 이름을 반환
+
+* getPrototypeOf()
+
