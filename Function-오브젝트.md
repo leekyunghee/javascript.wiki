@@ -504,10 +504,21 @@ console.log(result);
 * 프로토타입에 연결된 형태를 가진다. 객체 지향 개념
 
 Book.prototype = {
+
    getValue = function() {},
+
    getAmount = function() {}
+
 }
 var obj = new Book();
 
 참조한다 = 쉐어링 sharing 
+
+preventExtensions()
+
+오브젝트에 프로퍼티 추가 금지 설정 
+
+프로퍼티 삭제, 변경은 가능 
+
+추가 금지를 설정하면 추가 가능으로 변경 불가 
 
