@@ -522,3 +522,24 @@ preventExtensions()
 
 추가 금지를 설정하면 추가 가능으로 변경 불가 
 
+// 오브젝트에 프로퍼티 추가 금지 설정
+
+Book.prototype.getValue = function() {};
+
+// 추가 금지 설정 
+
+var obj = new Book();
+
+Object.preventExtensions(obj);
+
+// 에러가 발생하지 않지만 추가 할 수 없음 
+
+obj.getAmount = function(){};
+
+
+* isExtensible() 
+
+// 오브젝트에 프로퍼티 추가 금지 여부
+
+// true 추가 기능, false 
+
