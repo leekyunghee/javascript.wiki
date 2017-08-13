@@ -494,5 +494,20 @@ console.log(result);
 
 열거 가능한 프로퍼티 이름을 반환
 
+
+
+
 * getPrototypeOf()
+
+
+
+* 프로토타입에 연결된 형태를 가진다. 객체 지향 개념
+
+Book.prototype = {
+   getValue = function() {},
+   getAmount = function() {}
+}
+var obj = new Book();
+
+참조한다 = 쉐어링 sharing 
 
