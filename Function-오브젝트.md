@@ -303,3 +303,31 @@ cos()
 컴퓨터는 값을 저장하면 메모리에 0, 1을 저장 
 
 
+
+
+
+
+
+
+
+random()
+
+요구사항 
+
+1. 난수를 10개 발생 시킵니다.
+
+2. 가장 작은 값을 출력하세요.
+
+3. 가장 큰 값을 출력하세요.      // absending
+
+4. 평균 값을 출력하세요.        // descending
+
+Math.random();
+
+
+for(var i = 0; i <= 9; i++) {
+   r = Math.random();
+}
+
+console.log(r.);
+
