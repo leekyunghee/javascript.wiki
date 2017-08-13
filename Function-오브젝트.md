@@ -543,3 +543,11 @@ obj.getAmount = function(){};
 
 // true 추가 기능, false 
 
+* seal() 
+
+오브젝트에 프로퍼티 추가, 삭제 금지 설정 
+
+
+* isSeald()
+
+* isFrozen()
