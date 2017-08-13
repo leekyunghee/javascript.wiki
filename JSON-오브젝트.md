@@ -159,3 +159,16 @@ console.log(Array.isArray(JSON.parse("[]"));
 stringify()
 
 자바스크립트 형태를 json형태의 문자열로 반환      // 문자열로 반환 // 
+
+
+두번째 파라미터에 함수를 작성한 형태 
+
+var result = JSON.stringify({sports: "soccer", player: "55"}, function(key, value) {
+           
+           return key === 'player' ? 1 : value;
+
+    }
+
+};
+
+함수에서 반환된 값을 프로퍼티 값으로 사용 
