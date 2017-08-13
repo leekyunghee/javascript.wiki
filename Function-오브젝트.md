@@ -126,6 +126,136 @@ function 키워드, 함수 이름, 블록 {} 작성은 필수
 var getBook = function(book){코드}
 
 
+자바스크립트 오버로딩 개념을 가지고 있지 않다
 
 
+
+함수 안에서 함수를 호출 하는 재귀함수
+
+변수 할당과 함수 이름을 작성한 형태 
+
+inside 이름으로 Function 인스턴스를 생성하고 ouside에 할당한다
+
+함수 밖에서 inside 함수 호출 불가 에러 발생
+- outside()를 호출하여 안으로 이동한 후 inside() 호풀 가능
+
+함수 안에서 inside() 함수를 호출하는 것은 자신을 호출하는 것.
+- 무한으로 호출하게 되므로 함수가 종료되도록 조치를 취해야 한다.
+
+함수 안에서 자신을 호출하는 형태를 재귀함수라고 한다
+
+변수 할당과 함수 이름을 같이 사용하는 것은 좋은 형태가 아니다.
+
+window.onload = function() {
+
+var outside = function inside(param) {
+    if (param === 102) {
+        return param;
+    } 
+console.log(param);
+return inside(param - 1);
+};
+console.log(outside(100));
+var dummy;
+}
+
+
+***** toString()
+
+object객체도 있고, array객체도 있고, function오브젝트도 있음 
+key: value로를 문자열로 바꿈, 배열을 문자열로 바꿈, Function 오브젝트를 문자열로 바꿈 : 왜 바꿀까? 
+
+함수 코드를 문자열로 반환
+
+모든 빌트인 오브젝트에서 Object 오브젝트를 상속 받으므로 모든 오브젝트에 toString이 존재하지만 오브젝트마다 반환 형태 다름 
+
+function 오브젝트에 toString이 있어야 하는 이유 
+
+******* call()
+
+getTotal.call(this, 10,20);
+
+getTotal() 함수를 호출하면서 10과 20을 파라미터로 넘겨 줌 
+
+* 첫번째 파라미터 
+
+호출된 함수에서 this로 참조할 오브젝트 지정
+
+첫번째 파라미터에 this를 지정하기 위해 call을 씀 
+
+일반적으로 this를 사용하지만, 다른 오브젝트 지정 가능 
+
+호출된 함수의 파라미터로 넘어가지 않고
+
+두번째 파라미터가 첫번째 파라미터로 넘어감 
+
+논리 전개는 this와 함께 중고급 과정에서 다룸
+
+* apply()
+
+call과 apply의 차이 
+
+call은 파라메터로 넘어가는게 정해져 있음
+
+가변적일 때 apply를 쓴다.
+
+파라미터 수가 유동적일 때 사용 
+
+- 호출받는 파라미터 이름 매핑이 어려워 가독성 떨어짐 
+
+arguments는 배열 형태의 오브젝트 
+
+정확하게는 Array-like 오브젝트 (ES6 스펙에 있는 용어) : ES6에서 다룸 
+
+호출 받는 함수에 파라미터 작성과 관계없이 호출한 함수에서 넘겨준 파라미터 값이 순서대로 설정된다.
+
+
+
+******* 자바스크립트는 key : value 형태로 저장된다.
+
+apply , arguments 사용 
+
+오브젝트 객체다 
+
+length 프로퍼티를 가진다. 전체의 key , value 개수를 가진다. 
+
+var total = 0;
+
+for(var k=0; k < arguments.length; k++) 가능
+ 
+  { total += arguments[k] ;}
+  
+  return total;
+}
+
+: 배열이 돌아가는 것 같지만 array-like 이 됨
+
+
+
+Boolean 오브젝트
+
+Number, String 빌트인 오브젝트 (메소드, 함수를 가짐)
+
+값 또는 비교문에서 사용 
+
+값이 undefined 또는 null이면 false로 인식
+
+숫자 타입으로 0 또는 NaN이면 false로 인식, 값이 있으면 true로 인식
+
+문자열 타입에서 값이 빈 문자열이면 false로 인식, 값이 있으면 true로 인식
+
+값 변환 기준 
+
+오브젝트이면 true로 인식
+
+Object로 생성하면 Boolean 오브젝트가 되고
+
+파라미터 값을 프리미티브에 설정 
+
+
+***** new Boolean
+
+새로운 boolean 오브젝트를 생성하여 반환
+
+파라미터 값을 true/false
 
