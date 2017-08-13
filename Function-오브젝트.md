@@ -409,3 +409,64 @@ ES5에서는 제약을 줄 수 있다.
 
 프로퍼티를 추가할 때 상태 설정
 
+
+디스크립터
+
+프로퍼티와 속성의 차이 
+
+key : value 
+
+자바스크립트에서의 프로퍼티와 어트리뷰트는 다르다.
+
+속성은 프로퍼티를 수식하는 역할
+
+
+
+* 속성
+
+writable 속성
+
+enumerable 속성
+
+get 속성
+
+getter 
+
+아래 코드에서 defineProperty 함수를 실행하면 book 프로퍼티에 get 연결. 타입은 함수
+
+book = {get: function() {...} 형태가 됨
+
+result = obj.book; 코드를 만나면 obj.book에 연결된 get 함수가 호출되고 함수에서 반환한 "책"을 result 변수에 할당
+
+obj.book.get() 형태로 호출하면 에러 발생 
+
+var obj = {};
+
+Object.defineProperty(obj, 'book', { 
+
+get: function() {return '책';}
+
+});
+
+result = obj.book;
+
+console.log(result);
+
+
+
+***** get 속성 
+
+var obj = {};
+
+Object.defineProperty(obj, 'book', {
+
+   get: function() {
+ 
+      return '책';
+   }
+
+});
+
+result = obj.book;
+
+console.log(result);
