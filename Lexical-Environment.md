@@ -302,3 +302,73 @@ this 바인딩 컴포넌트
 
 2. 함수
 
+
+
+
+this와 글로벌 오브젝트
+
+<docType>
+
+<head>
+
+<script src=mydocument.js></script>
+
+</head>
+
+<body>
+
+<div id=abc></div>
+
+</body>
+
+
+defer 
+
+스크립트를 실행하지 않고 바디로 내려온다.
+
+
+글로벌 오브젝트와 함수 내의 변수
+
+
+
+this와 글로벌 오브젝트
+
+함수 앞에 오브젝트를 작성하지 않으면 this바인딩 컴포넌트에 undefined가 설정됨
+
+글로벌 오브젝트에는 변수를 선언하지 않는다.
+
+this와 글로벌 오브젝트
+
+함수 앞에 오브젝트를 작성하지 않으면
+디스 바인딩 컴포넌트에 undefined가 설정됨
+
+
+this가 참조하는 오브젝트 범위는 ?
+
+디스는 호출된 함수 앞에 작성한 함수를 참조한다. 
+
+
+
+
+var sports = {
+
+value: 123,
+
+get: function() {
+
+   var value  = 456;
+
+   console.log(this === window)'
+
+   console.log(this.value);   == undefined.value는 없음 
+
+}
+
+};
+
+var comp = sports.get;
+
+
+************* 오브젝트를 작성하지 않으면 글로벌 오브젝트로 간주한다. *************** 
+
+this와 글로벌 오브젝트의 관계를 정확히 이해할 것
