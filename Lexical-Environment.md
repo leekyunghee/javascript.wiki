@@ -33,3 +33,31 @@ www.ecma-international.org
 오브젝트, 변수, 다른 함수를 참조
 
 
+
+
+
+
+렉시컬 환경 구성
+
+렉시컬 환경 생성
+
+- function, with, try-catch 문에서 생성 
+
+렉시컬 환경(LE) = {
+
+환경 레코드(ER: Environment Record) : {
+   sports: "농구",
+
+   member: "5명"
+
+},
+외부 렉시컬 환경 참조(OLER: Outer Lexical Environment Reference) : {
+
+  play: function(){},
+
+  values: [12, 34, 56]
+
+}
+
+
+}
