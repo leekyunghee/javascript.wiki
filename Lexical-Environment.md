@@ -410,3 +410,51 @@ this로 access하겠다.
 
 each array map filter reduce (this로 참조할 수 있는 오브젝트를 두번째 파라미터로 지정할 수 있음)
 
+hideNodes(...nodes)  ... 복수를 가리킨다. 
+
+
+bind와 this
+
+첫번째 파라미터에 생성한 펑션 오브젝트를 호출할 때 디스로 참조할 오브젝트 지정
+
+두번째에 바인드 메서드에 넘겨 줄 파라미터 작성
+
+생성한 펑션 오브젝트를 호출할 대에도 파라미터 지정 가능
+
+두개의 파라미터를 병합하여 사용
+
+
+
+***************** 중요 ******************
+
+var bonus = {
+
+value: 123,
+
+get: function() {
+
+return this.value;
+
+}
+
+
+};
+
+
+console.log(bonus.get());
+
+var fnObj = bonus.get.bind();
+
+console.log(typeof fnObj);
+
+console.log(fnObj());
+
+fnObj = bonus.get.bind(bonus);
+
+console.log(fnObj());
+
+
+프레임워크를 만들어 사용하던 방식에서 네이티브 코딩으로 전환중
+
+
+bind() 활용 
