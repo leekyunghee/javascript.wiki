@@ -402,3 +402,11 @@ ex) 템플릿
 
                                                                                                                          
 
+call과 apply
+
+getTotal이 속한 this로 참조할 오브젝트를 나타냄 
+
+this로 access하겠다. 
+
+each array map filter reduce (this로 참조할 수 있는 오브젝트를 두번째 파라미터로 지정할 수 있음)
+
